@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Congreso Nexus Science 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 40px rgba(15, 23, 42, 0.12)',
+            glow: '0 20px 80px rgba(59, 130, 246, 0.18)'
+          },
+          colors: {
+            ink: '#0F172A',
+            mist: '#F8FAFC'
+          },
+          backgroundImage: {
+            hero: 'radial-gradient(circle at top left, rgba(99,102,241,.20), transparent 30%), radial-gradient(circle at top right, rgba(16,185,129,.18), transparent 28%), linear-gradient(135deg, #0f172a 0%, #111827 50%, #1e293b 100%)',
+            grid: 'linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+    .glass {
+      backdrop-filter: blur(16px);
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(255,255,255,0.45);
+    }
+    .glass-dark {
+      backdrop-filter: blur(18px);
+      background: rgba(15,23,42,0.56);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .fade-up {
+      animation: fadeUp .7s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .calendar-dot::before {
+      content: '';
+      width: .65rem;
+      height: .65rem;
+      border-radius: 9999px;
+      display: inline-block;
+      margin-right: .75rem;
+      flex-shrink: 0;
+      margin-top: .45rem;
+    }
+    .type-ponencia::before { background: #3B82F6; }
+    .type-taller::before { background: #10B981; }
+    .type-mesa::before { background: #8B5CF6; }
+    .type-networking::before { background: #F59E0B; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <div class="fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-24 left-1/2 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-cyan-400/20 blur-3xl"></div>
+    <div class="absolute top-[30%] right-[-8rem] h-[26rem] w-[26rem] rounded-full bg-indigo-500/20 blur-3xl"></div>
+    <div class="absolute bottom-[-8rem] left-[-8rem] h-[24rem] w-[24rem] rounded-full bg-emerald-400/20 blur-3xl"></div>
+  </div>
+
+  <header class="sticky top-0 z-50 border-b border-white/30 bg-white/75 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
+      <a href="#inicio" class="flex items-center gap-3">
+        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-900 text-sm font-bold text-white shadow-soft">NS</div>
+        <div>
+          <p class="text-sm font-semibold tracking-[0.18em] text-slate-500 uppercase">Congreso</p>
+          <h1 class="text-lg font-semibold text-slate-900">Nexus Science 2026</h1>
+        </div>
+      </a>
+      <nav class="hidden items-center gap-8 md:flex">
+        <a href="#programa" class="text-sm font-medium text-slate-600 transition hover:text-slate-950">Programa</a>
+        <a href="#ponentes" class="text-sm font-medium text-slate-600 transition hover:text-slate-950">Ponentes</a>
+        <a href="#inscripcion" class="text-sm font-medium text-slate-600 transition hover:text-slate-950">Inscripción</a>
+      </nav>
+      <a href="#inscripcion" class="rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-700">Reservar plaza</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="relative overflow-hidden">
+      <div class="bg-hero bg-grid bg-[size:100%_100%,24px_24px] text-white">
+        <div class="mx-auto grid max-w-7xl gap-14 px-6 py-20 lg:grid-cols-[1.15fr_.85fr] lg:px-8 lg:py-28">
+          <div class="fade-up">
+            <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-xs font-medium tracking-[0.18em] uppercase text-white/90">
+              Innovación · Investigación · Salud · Tecnología
+            </div>
+            <h2 class="max-w-4xl text-5xl font-semibold leading-tight tracking-tight md:text-6xl">
+              La experiencia digital que da vida a un congreso científico.
+            </h2>
+            <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
+              Una propuesta visual, profesional y preparada para cliente: agenda clara, ponentes destacados, inscripción integrada y una interfaz elegante inspirada en el minimalismo editorial premium.
+            </p>
+            <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+              <a href="#programa" class="rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-slate-200">Ver agenda</a>
+              <a href="#ponentes" class="rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">Conocer ponentes</a>
+            </div>
+            <div class="mt-12 grid max-w-2xl grid-cols-1 gap-4 sm:grid-cols-3">
+              <div class="glass-dark rounded-3xl p-5">
+                <p class="text-3xl font-semibold">3 días</p>
+                <p class="mt-2 text-sm text-slate-300">Sesiones científicas, talleres y networking</p>
+              </div>
+              <div class="glass-dark rounded-3xl p-5">
+                <p class="text-3xl font-semibold">12+</p>
+                <p class="mt-2 text-sm text-slate-300">Ponentes internacionales y líderes clínicos</p>
+              </div>
+              <div class="glass-dark rounded-3xl p-5">
+                <p class="text-3xl font-semibold">100%</p>
+                <p class="mt-2 text-sm text-slate-300">Aplicación local, sin servidor, lista para abrir</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="fade-up lg:pl-8">
+            <div class="rounded-[2rem] border border-white/10 bg-white/10 p-4 shadow-glow">
+              <div class="rounded-[1.6rem] bg-white/95 p-5 text-slate-900">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Vista rápida</p>
+                    <h3 class="mt-1 text-xl font-semibold">Panel del congreso</h3>
+                  </div>
+                  <div class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Activo</div>
+                </div>
+                <div class="mt-5 grid gap-4">
+                  <div class="rounded-3xl bg-slate-900 p-5 text-white">
+                    <p class="text-sm text-slate-300">Próxima sesión</p>
+                    <h4 class="mt-2 text-xl font-semibold">Inteligencia artificial clínica aplicada</h4>
+                    <p class="mt-3 text-sm text-slate-300">09:30 · Auditorio Principal · Día 1</p>
+                  </div>
+                  <div class="grid grid-cols-2 gap-4">
+                    <div class="rounded-3xl bg-slate-50 p-5 ring-1 ring-slate-100">
+                      <p class="text-sm text-slate-500">Inscripciones</p>
+                      <p id="kpiInscritos" class="mt-2 text-3xl font-semibold">0</p>
+                    </div>
+                    <div class="rounded-3xl bg-slate-50 p-5 ring-1 ring-slate-100">
+                      <p class="text-sm text-slate-500">Capacidad</p>
+                      <p class="mt-2 text-3xl font-semibold">250</p>
+                    </div>
+                  </div>
+                  <div class="rounded-3xl bg-gradient-to-br from-indigo-50 to-cyan-50 p-5 ring-1 ring-indigo-100">
+                    <p class="text-sm text-slate-600">Diseño</p>
+                    <p class="mt-2 text-base leading-7 text-slate-700">Estética limpia, jerarquía visual fuerte, tipografía clara y una experiencia premium pensada para presentar un evento científico con impacto.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="glass rounded-[2rem] p-7 shadow-soft">
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">Lugar</p>
+          <h3 class="mt-3 text-2xl font-semibold text-slate-900">Palacio de Congresos</h3>
+          <p class="mt-3 text-slate-600">Zaragoza · España</p>
+        </div>
+        <div class="glass rounded-[2rem] p-7 shadow-soft">
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">Fechas</p>
+          <h3 class="mt-3 text-2xl font-semibold text-slate-900">14–16 mayo 2026</h3>
+          <p class="mt-3 text-slate-600">Tres jornadas de ciencia, transferencia y colaboración</p>
+        </div>
+        <div class="glass rounded-[2rem] p-7 shadow-soft">
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">Formato</p>
+          <h3 class="mt-3 text-2xl font-semibold text-slate-900">Presencial + Digital</h3>
+          <p class="mt-3 text-slate-600">Experiencia diseñada para comunicar valor y profesionalidad</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="programa" class="mx-auto max-w-7xl px-6 py-8 lg:px-8">
+      <div class="mb-10 max-w-3xl">
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">Calendario</p>
+        <h3 class="mt-3 text-4xl font-semibold tracking-tight text-slate-900">Programa del congreso</h3>
+        <p class="mt-4 text-lg leading-8 text-slate-600">Explora las actividades por día. Todo se carga desde el propio archivo y puede editarse fácilmente en el bloque de datos JavaScript.</p>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-3" id="agendaGrid"></div>
+    </section>
+
+    <section id="ponentes" class="mx-auto max-w-7xl px-6 py-20 lg:px-8">
+      <div class="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div class="max-w-3xl">
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">Ponentes</p>
+          <h3 class="mt-3 text-4xl font-semibold tracking-tight text-slate-900">Voces clave del encuentro</h3>
+          <p class="mt-4 text-lg leading-8 text-slate-600">Perfiles científicos presentados con imagen, especialidad y línea de trabajo para aportar credibilidad y atractivo visual.</p>
+        </div>
+        <div class="w-full md:w-80">
+          <input id="speakerSearch" type="text" placeholder="Buscar ponente o especialidad" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none ring-0 transition placeholder:text-slate-400 focus:border-slate-400" />
+        </div>
+      </div>
+      <div id="speakersGrid" class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4"></div>
+    </section>
+
+    <section id="inscripcion" class="mx-auto max-w-7xl px-6 pb-24 lg:px-8">
+      <div class="grid gap-8 lg:grid-cols-[.95fr_1.05fr]">
+        <div class="rounded-[2rem] bg-slate-900 p-8 text-white shadow-soft lg:p-10">
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">Inscripción</p>
+          <h3 class="mt-3 text-4xl font-semibold tracking-tight">Regístrate en el congreso</h3>
+          <p class="mt-5 max-w-xl text-lg leading-8 text-slate-300">Formulario local, elegante y funcional. Los registros se guardan en LocalStorage para que la demo sea autosuficiente y pueda abrirse sin instalación ni servidor.</p>
+
+          <div class="mt-8 space-y-4">
+            <div class="rounded-3xl border border-white/10 bg-white/5 p-5">
+              <p class="text-sm text-slate-400">Qué incluye</p>
+              <ul class="mt-3 space-y-2 text-sm text-slate-200">
+                <li>Acceso a sesiones plenarias y talleres</li>
+                <li>Networking con investigadores y clínicos</li>
+                <li>Certificado de asistencia</li>
+                <li>Experiencia visual pensada para presentación comercial</li>
+              </ul>
+            </div>
+            <div class="rounded-3xl border border-emerald-400/20 bg-emerald-400/10 p-5 text-sm text-emerald-100">
+              Los datos quedan guardados en este navegador. Ideal para demostraciones, prototipos y presentaciones a cliente.
+            </div>
+          </div>
+        </div>
+
+        <div class="glass rounded-[2rem] p-8 shadow-soft lg:p-10">
+          <form id="registrationForm" class="space-y-5">
+            <div class="grid gap-5 md:grid-cols-2">
+              <div>
+                <label class="mb-2 block text-sm font-medium text-slate-700">Nombre</label>
+                <input name="nombre" required type="text" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-slate-400" placeholder="Tu nombre" />
+              </div>
+              <div>
+                <label class="mb-2 block text-sm font-medium text-slate-700">Apellidos</label>
+                <input name="apellidos" required type="text" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-slate-400" placeholder="Tus apellidos" />
+              </div>
+            </div>
+            <div class="grid gap-5 md:grid-cols-2">
+              <div>
+                <label class="mb-2 block text-sm font-medium text-slate-700">Correo electrónico</label>
+                <input name="email" required type="email" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-slate-400" placeholder="nombre@institucion.es" />
+              </div>
+              <div>
+                <label class="mb-2 block text-sm font-medium text-slate-700">Institución</label>
+                <input name="institucion" required type="text" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-slate-400" placeholder="Universidad, hospital, centro..." />
+              </div>
+            </div>
+            <div class="grid gap-5 md:grid-cols-2">
+              <div>
+                <label class="mb-2 block text-sm font-medium text-slate-700">Perfil</label>
+                <select name="perfil" required class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-slate-400">
+                  <option value="">Selecciona una opción</option>
+                  <option>Investigador/a</option>
+                  <option>Clínico/a</option>
+                  <option>Gestión científica</option>
+                  <option>Industria</option>
+                  <option>Estudiante</option>
+                </select>
+              </div>
+              <div>
+                <label class="mb-2 block text-sm font-medium text-slate-700">Tipo de acceso</label>
+                <select name="acceso" required class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-slate-400">
+                  <option value="">Selecciona una modalidad</option>
+                  <option>General</option>
+                  <option>Premium</option>
+                  <option>Estudiante</option>
+                  <option>Ponente invitado</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="mb-2 block text-sm font-medium text-slate-700">Mensaje o interés principal</label>
+              <textarea name="mensaje" rows="4" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-slate-400" placeholder="Cuéntanos qué te interesa del congreso"></textarea>
+            </div>
+            <label class="flex items-start gap-3 rounded-2xl border border-slate-200 p-4 text-sm text-slate-600">
+              <input name="acepta" required type="checkbox" class="mt-1 h-4 w-4 rounded border-slate-300" />
+              <span>Acepto el tratamiento de mis datos para la gestión de la inscripción en esta demo local.</span>
+            </label>
+            <div class="flex flex-col gap-4 sm:flex-row">
+              <button type="submit" class="rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-700">Confirmar inscripción</button>
+              <button type="button" id="clearDataBtn" class="rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">Borrar registros guardados</button>
+            </div>
+            <div id="formMessage" class="hidden rounded-2xl px-4 py-3 text-sm font-medium"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-6 pb-24 lg:px-8">
+      <div class="glass rounded-[2rem] p-8 shadow-soft">
+        <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">Registros guardados</p>
+            <h3 class="mt-2 text-2xl font-semibold text-slate-900">Listado de inscritos en esta demo</h3>
+          </div>
+          <p class="text-sm text-slate-500">Persistencia local con LocalStorage</p>
+        </div>
+        <div class="mt-6 overflow-hidden rounded-3xl border border-slate-200 bg-white">
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200">
+              <thead class="bg-slate-50">
+                <tr>
+                  <th class="px-5 py-4 text-left text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Asistente</th>
+                  <th class="px-5 py-4 text-left text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Institución</th>
+                  <th class="px-5 py-4 text-left text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Perfil</th>
+                  <th class="px-5 py-4 text-left text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Acceso</th>
+                  <th class="px-5 py-4 text-left text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="registrationsTable" class="divide-y divide-slate-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 text-sm text-slate-500 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+      <p>Congreso Nexus Science 2026 · Demo web en un único archivo HTML</p>
+      <p>Diseño minimalista, profesional y orientado a cliente</p>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'nexus_science_registros';
+
+    const agenda = [
+      {
+        dia: 'Día 1 · 14 mayo',
+        fecha: 'Jueves',
+        eventos: [
+          { hora: '09:00', titulo: 'Acreditación y bienvenida institucional', lugar: 'Hall principal', tipo: 'ponencia' },
+          { hora: '09:30', titulo: 'Inteligencia artificial clínica aplicada', lugar: 'Auditorio Principal', tipo: 'ponencia' },
+          { hora: '11:30', titulo: 'Taller de diseño de ensayos traslacionales', lugar: 'Sala 2', tipo: 'taller' },
+          { hora: '16:00', titulo: 'Mesa redonda: investigación y sistema sanitario', lugar: 'Sala Fórum', tipo: 'mesa' }
+        ]
+      },
+      {
+        dia: 'Día 2 · 15 mayo',
+        fecha: 'Viernes',
+        eventos: [
+          { hora: '09:15', titulo: 'Biomarcadores y medicina de precisión', lugar: 'Auditorio Principal', tipo: 'ponencia' },
+          { hora: '11:00', titulo: 'Transferencia de conocimiento en salud', lugar: 'Sala 1', tipo: 'mesa' },
+          { hora: '13:00', titulo: 'Encuentro con industria innovadora', lugar: 'Lounge', tipo: 'networking' },
+          { hora: '16:30', titulo: 'Taller de comunicación científica', lugar: 'Sala 3', tipo: 'taller' }
+        ]
+      },
+      {
+        dia: 'Día 3 · 16 mayo',
+        fecha: 'Sábado',
+        eventos: [
+          { hora: '09:30', titulo: 'Salud digital y nuevos ecosistemas de datos', lugar: 'Auditorio Principal', tipo: 'ponencia' },
+          { hora: '11:30', titulo: 'Casos de éxito en proyectos colaborativos', lugar: 'Sala Fórum', tipo: 'mesa' },
+          { hora: '13:00', titulo: 'Clausura y premios del congreso', lugar: 'Auditorio Principal', tipo: 'ponencia' },
+          { hora: '14:00', titulo: 'Almuerzo de despedida', lugar: 'Terraza', tipo: 'networking' }
+        ]
+      }
+    ];
+
+    const speakers = [
+      {
+        nombre: 'Dra. Elena Martín',
+        cargo: 'Directora de Innovación Biomédica',
+        especialidad: 'Medicina de precisión',
+        foto: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        nombre: 'Dr. Hugo Serrano',
+        cargo: 'Investigador principal en salud digital',
+        especialidad: 'IA clínica',
+        foto: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        nombre: 'Dra. Lucía Campos',
+        cargo: 'Responsable de ensayos traslacionales',
+        especialidad: 'Biomarcadores',
+        foto: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        nombre: 'Dr. Javier Ortega',
+        cargo: 'Experto en transferencia e innovación',
+        especialidad: 'Colaboración público-privada',
+        foto: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        nombre: 'Dra. Marta Rubio',
+        cargo: 'Especialista en comunicación científica',
+        especialidad: 'Divulgación y estrategia',
+        foto: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        nombre: 'Dr. Daniel Vera',
+        cargo: 'Coordinador de proyectos europeos',
+        especialidad: 'Consorcios y financiación',
+        foto: 'https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        nombre: 'Dra. Sara Molina',
+        cargo: 'Jefa de servicio de análisis clínico',
+        especialidad: 'Diagnóstico avanzado',
+        foto: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        nombre: 'Dr. Pablo Ferrer',
+        cargo: 'Director científico de plataforma de datos',
+        especialidad: 'Interoperabilidad sanitaria',
+        foto: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+
+    function loadRegistrations() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    }
+
+    function saveRegistrations(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function renderAgenda() {
+      const container = document.getElementById('agendaGrid');
+      container.innerHTML = agenda.map(block => `
+        <article class="glass rounded-[2rem] p-6 shadow-soft">
+          <div class="mb-6 flex items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">${block.fecha}</p>
+              <h4 class="mt-2 text-2xl font-semibold text-slate-900">${block.dia}</h4>
+            </div>
+          </div>
+          <div class="space-y-4">
+            ${block.eventos.map(ev => `
+              <div class="calendar-dot type-${ev.tipo} rounded-3xl bg-white p-4 ring-1 ring-slate-100">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="flex min-w-0">
+                    <div>
+                      <p class="text-sm font-semibold text-slate-500">${ev.hora}</p>
+                      <h5 class="mt-1 text-base font-semibold text-slate-900">${ev.titulo}</h5>
+                      <p class="mt-1 text-sm text-slate-500">${ev.lugar}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderSpeakers(filter = '') {
+      const term = filter.toLowerCase().trim();
+      const filtered = speakers.filter(s =>
+        s.nombre.toLowerCase().includes(term) ||
+        s.cargo.toLowerCase().includes(term) ||
+        s.especialidad.toLowerCase().includes(term)
+      );
+
+      const container = document.getElementById('speakersGrid');
+      container.innerHTML = filtered.map(speaker => `
+        <article class="group overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-slate-100 transition hover:-translate-y-1 hover:shadow-glow">
+          <div class="relative h-72 overflow-hidden bg-slate-100">
+            <img src="${speaker.foto}" alt="${speaker.nombre}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+            <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950/70 to-transparent"></div>
+          </div>
+          <div class="p-6">
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Ponente invitado</p>
+            <h4 class="mt-2 text-xl font-semibold text-slate-900">${speaker.nombre}</h4>
+            <p class="mt-2 text-sm font-medium text-slate-700">${speaker.cargo}</p>
+            <p class="mt-3 inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">${speaker.especialidad}</p>
+          </div>
+        </article>
+      `).join('');
+
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="col-span-full rounded-[2rem] border border-dashed border-slate-300 bg-white p-10 text-center text-slate-500">
+            No hay ponentes que coincidan con la búsqueda.
+          </div>
+        `;
+      }
+    }
+
+    function renderRegistrations() {
+      const data = loadRegistrations();
+      const tbody = document.getElementById('registrationsTable');
+      const kpi = document.getElementById('kpiInscritos');
+      kpi.textContent = data.length;
+
+      if (!data.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="px-5 py-8 text-center text-sm text-slate-500">Aún no hay inscripciones guardadas en este navegador.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = data.map((item, index) => `
+        <tr>
+          <td class="px-5 py-4">
+            <div>
+              <p class="font-medium text-slate-900">${item.nombre} ${item.apellidos}</p>
+              <p class="text-sm text-slate-500">${item.email}</p>
+            </div>
+          </td>
+          <td class="px-5 py-4 text-sm text-slate-600">${item.institucion}</td>
+          <td class="px-5 py-4 text-sm text-slate-600">${item.perfil}</td>
+          <td class="px-5 py-4 text-sm text-slate-600">${item.acceso}</td>
+          <td class="px-5 py-4">
+            <button onclick="deleteRegistration(${index})" class="rounded-full border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100">Eliminar</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function showMessage(text, type = 'success') {
+      const box = document.getElementById('formMessage');
+      box.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-700', 'border', 'border-emerald-200', 'bg-red-50', 'text-red-700', 'border-red-200');
+      if (type === 'success') {
+        box.classList.add('bg-emerald-50', 'text-emerald-700', 'border', 'border-emerald-200');
+      } else {
+        box.classList.add('bg-red-50', 'text-red-700', 'border', 'border-red-200');
+      }
+      box.textContent = text;
+    }
+
+    function deleteRegistration(index) {
+      const data = loadRegistrations();
+      data.splice(index, 1);
+      saveRegistrations(data);
+      renderRegistrations();
+      showMessage('Registro eliminado correctamente.', 'success');
+    }
+
+    function initForm() {
+      const form = document.getElementById('registrationForm');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const formData = new FormData(form);
+        const entry = Object.fromEntries(formData.entries());
+
+        if (!entry.acepta) {
+          showMessage('Debes aceptar el tratamiento de datos para continuar.', 'error');
+          return;
+        }
+
+        const data = loadRegistrations();
+        const exists = data.some(item => item.email.toLowerCase() === entry.email.toLowerCase());
+
+        if (exists) {
+          showMessage('Ya existe una inscripción con ese correo electrónico.', 'error');
+          return;
+        }
+
+        data.push({
+          nombre: entry.nombre,
+          apellidos: entry.apellidos,
+          email: entry.email,
+          institucion: entry.institucion,
+          perfil: entry.perfil,
+          acceso: entry.acceso,
+          mensaje: entry.mensaje || ''
+        });
+
+        saveRegistrations(data);
+        form.reset();
+        renderRegistrations();
+        showMessage('Inscripción completada y guardada en este navegador.', 'success');
+      });
+
+      document.getElementById('clearDataBtn').addEventListener('click', () => {
+        if (confirm('Se borrarán todos los registros guardados en este navegador.')) {
+          localStorage.removeItem(STORAGE_KEY);
+          renderRegistrations();
+          showMessage('Se han borrado todos los registros guardados.', 'success');
+        }
+      });
+    }
+
+    function initSearch() {
+      const input = document.getElementById('speakerSearch');
+      input.addEventListener('input', e => renderSpeakers(e.target.value));
+    }
+
+    function init() {
+      renderAgenda();
+      renderSpeakers();
+      renderRegistrations();
+      initForm();
+      initSearch();
+    }
+
+    window.deleteRegistration = deleteRegistration;
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
